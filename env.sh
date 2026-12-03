@@ -532,8 +532,12 @@ function command() {
             # to se1_play" is thrown
             local unpacked_libs="  rm -rf ${P[target-cls]}/runtimeSE ${P[target-cls]}/org"
             ( cd "${P[target-cls]}"
-                jar xf "../../${P[libs]}/runtime-SE/*.jar" runtimeSE/
-                jar xf "../../${P[libs]}/jspecify/*.jar" org/
+                # bug: quotes prevented expanding *.jar on some systems causing error: ../../libs not found
+                # fix: moved quotes before *.jar (12/02/2026, credits to P.Ringeisen, N.Riffel, A.Alimi, M.Gottschling)
+                # jar xf "../../${P[libs]}/runtime-SE/*.jar" runtimeSE/
+                # jar xf "../../${P[libs]}/jspecify/*.jar" org/
+                jar xf "../../${P[libs]}/runtime-SE/"*.jar runtimeSE/
+                jar xf "../../${P[libs]}/jspecify/"*.jar org/
             )
             local manifest="${P[target-res]}/${P[manifest]}"    # 'target/resources/META-INF/MANIFEST.MF'
             if [ -f "$manifest" ]; then
